@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最后一个问题 · THE LAST QUESTION</title>
+<meta name="description" content="A 60-second wordless film drawn entirely in JavaScript and mathematics: origin, intelligence, ending — and the question that remains. 一部由 JavaScript 与数学绘制的 60 秒无口播短片。">
+<meta property="og:title" content="最后一个问题 · THE LAST QUESTION">
+<meta property="og:description" content="Origin. Intelligence. Ending. Does a question still need a universe? 问题，还需要一个宇宙吗？">
+<meta property="og:image" content="https://bennix.github.io/Preview/stills/og.jpg">
+<meta property="og:url" content="https://bennix.github.io/Preview/">
+<meta property="og:type" content="video.other">
+<meta property="og:video" content="https://bennix.github.io/Preview/films/the_last_question_landscape_bi.mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#02040a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302040a'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e9e5c8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%237cc3d4' stroke-opacity='.5'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#e7e6dc;--dim:#8d9aa3;--line:#1b2430;--gold:#e9b37a;--cyan:#7cc3d4;--bg:#02040a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Songti SC","Noto Serif CJK SC","Noto Serif SC",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.en{font-family:Didot,"Bodoni 72","Times New Roman",serif;letter-spacing:.04em}
+.mono{font:12px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+header.top{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:#02040ad9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header.top nav{display:flex;gap:22px}header.top a{text-decoration:none}header.top a:hover{color:var(--gold)}
+.lang-toggle button{background:none;border:0;color:var(--dim);font:inherit;cursor:pointer;padding:2px 4px}.lang-toggle button.on{color:var(--ink)}
+#hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:absolute;left:0;right:0;bottom:12vh;text-align:center;padding:0 6vw;pointer-events:none}
+.hero-text h1{margin:0;font-weight:400;font-size:clamp(34px,6vw,76px);letter-spacing:.3em;text-indent:.3em}
+.hero-text h2{margin:.2em 0 1.4em;font-weight:400;font-size:clamp(14px,1.6vw,20px);letter-spacing:.42em;color:#c9cdc6}
+.hero-text .cue{min-height:3.4em;color:#d6d8d0;font-size:clamp(15px,1.5vw,19px);transition:opacity .8s}
+.cta{pointer-events:auto;display:inline-block;margin-top:1.6em;padding:12px 30px;border:1px solid #e9b37a88;color:var(--gold);text-decoration:none;letter-spacing:.3em;font-size:13px}
+.cta:hover{background:#e9b37a14}
+.scroll{position:absolute;left:50%;bottom:3vh;width:1px;height:42px;background:linear-gradient(#e7e6dc66,transparent);animation:drop 2.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+section{padding:14vh 6vw;max-width:1280px;margin:0 auto}
+.label{margin-bottom:28px}
+.statement{font-size:clamp(20px,2.4vw,32px);line-height:1.75;max-width:900px;font-weight:400}
+.statement .en{display:block;margin-top:.8em;font-size:.62em;color:var(--dim);line-height:1.7}
+.player{border:1px solid var(--line);background:#000}
+.player-stage{display:flex;justify-content:center;background:#000}
+video{display:block;width:100%;max-height:80vh;background:#000}
+video.portrait{width:auto;height:80vh;max-width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.seg{display:flex;gap:2px}.seg button{background:#0b1018;border:1px solid var(--line);color:var(--dim);padding:7px 14px;font:13px/1 ui-monospace,Menlo,monospace;cursor:pointer;letter-spacing:.08em}
+.seg button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.chapter{background:var(--bg);padding:22px 18px;cursor:pointer;transition:background .3s}
+.chapter:hover{background:#0a111a}
+.chapter b{display:block;font-weight:400;font-size:19px;margin:.4em 0 .1em}
+.chapter i{font-style:normal;color:var(--dim);font-size:13px}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stills figure{margin:0;position:relative;overflow:hidden;cursor:pointer}
+.stills img{display:block;width:100%;transition:transform 1.2s ease,filter 1.2s;filter:brightness(1.25)}
+.stills figure:hover img{transform:scale(1.04);filter:brightness(1.6)}
+.stills figcaption{position:absolute;left:10px;bottom:6px}
+.math{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.math h3{font-weight:400;font-size:20px;margin:.4em 0}
+.math code{display:block;margin:12px 0;color:var(--cyan);font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.math p{color:#b5bcbc;font-size:15px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:14px 10px;text-align:left;font-weight:400}
+th{color:var(--dim)}td a{color:var(--gold);text-decoration:none}td a:hover{text-decoration:underline}
+.credits{text-align:center;color:var(--dim)}
+.credits .big{color:var(--ink);font-size:28px;letter-spacing:.3em;text-indent:.3em}
+footer{padding:50px 6vw 70px;border-top:1px solid var(--line);color:#68737b;font-size:13px;line-height:1.8;max-width:1280px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1.4s ease,transform 1.4s ease}.reveal.in{opacity:1;transform:none}
+[data-l="en"] .zh-only,[data-l="zh"] .en-only{display:none}
+@media (max-width:860px){.chapters{grid-template-columns:repeat(2,1fr)}.stills{grid-template-columns:repeat(2,1fr)}.math{grid-template-columns:1fr}header.top nav{display:none}video.portrait{height:70vh}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll{animation:none}}
+</style>
+</head>
+<body data-l="bi">
+<header class="top">
+  <span class="mono">THE LAST QUESTION · 2026</span>
+  <nav class="mono"><a href="#film">Film 影片</a><a href="#chapters">Chapters 章节</a><a href="#method">Method 方法</a><a href="#download">Download 下载</a></nav>
+  <span class="lang-toggle mono"><button data-set="bi" class="on">中/EN</button><button data-set="en">EN</button><button data-set="zh">中</button></span>
+</header>
+
+<div id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 class="zh-only">最后一个问题</h1>
+    <h2 class="en">THE LAST QUESTION</h2>
+    <div class="cue" id="cue">&nbsp;</div>
+    <a class="cta" href="#film">▶&nbsp; <span class="zh-only">观看影片 · </span><span class="en-only">WATCH</span></a>
+  </div>
+  <div class="scroll"></div>
+</div>
+
+<section class="reveal">
+  <div class="label mono">— Logline · 一句话</div>
+  <p class="statement"><span class="zh-only">宇宙从一个点开始，尘埃学会记住，记忆学会追问。当最后一颗恒星熄灭，问题还需要一个宇宙吗？</span>
+  <span class="en en-only">The universe begins as a point. Dust learns to remember; memory learns to ask. When the last star goes dark — does a question still need a universe?</span></p>
+</section>
+
+<section id="film" class="reveal">
+  <div class="label mono">— Film · 影片 &nbsp; 60s · 24fps · 1080p · No narration 无口播</div>
+  <div class="player">
+    <div class="player-stage"><video id="video" controls playsinline preload="metadata" poster="stills/poster_landscape_bi.jpg" src="films/the_last_question_landscape_bi.mp4"></video></div>
+    <div class="controls">
+      <div class="seg" id="v-lang"><button data-v="bi" class="on">中 / EN</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+      <div class="seg" id="v-ratio"><button data-v="landscape" class="on">16:9</button><button data-v="portrait">9:16</button></div>
+      <span class="mono" id="v-meta"></span>
+    </div>
+  </div>
+</section>
+
+<section id="chapters" class="reveal">
+  <div class="label mono">— Six movements · 六个乐章 &nbsp; click to jump 点击跳转</div>
+  <div class="chapters" id="chapter-grid"></div>
+</section>
+
+<section class="reveal">
+  <div class="label mono">— Stills · 剧照</div>
+  <div class="stills" id="stills"></div>
+</section>
+
+<section id="method" class="reveal">
+  <div class="label mono">— Method · 方法 &nbsp; every frame is a function of t 每一帧都是时间 t 的函数</div>
+  <p class="statement" style="margin-bottom:60px"><span class="zh-only">没有摄影，没有素材，没有三维软件。每一帧都由约两百行 JavaScript 在 Canvas 上绘制；配乐由解析式加法合成从零生成。</span>
+  <span class="en en-only">No camera, no stock footage, no 3D package. Every frame is drawn on a Canvas by ~200 lines of JavaScript; the score is synthesized from scratch with analytic additive synthesis.</span></p>
+  <div class="math">
+    <div><span class="mono">01 · Singularity 奇点</span><h3>Harmonic contours</h3><code>r(θ) = R·(1 + 0.05·sin(5θ + 0.6t))</code><p>32 nested rings breathing around one point. 三十二圈谐波轮廓围绕一个点呼吸。</p></div>
+    <div><span class="mono">02 · Nebula 星云</span><h3>Logarithmic spirals</h3><code>θ = 11u + 2πk/3 + 0.045t</code><p>2,100 seeded particles on three arms. 两千一百个种子粒子沿三条旋臂流动。</p></div>
+    <div><span class="mono">03 · Mind 心智</span><h3>Fibonacci sphere</h3><code>z = 1 − 2(i+½)/N,  φ = i·2.39996</code><p>96 nodes, edges where nearness becomes memory. 九十六个节点，近处相连成为记忆。</p></div>
+  </div>
+</section>
+
+<section id="download" class="reveal">
+  <div class="label mono">— Download · 下载 &nbsp; for every platform 适配各平台</div>
+  <table>
+    <tr><th>Version 版本</th><th>16:9 · YouTube / Bilibili / X</th><th>9:16 · TikTok / 抖音 / Reels / Shorts</th><th>Subtitles 字幕</th></tr>
+    <tr><td>中英双语 Bilingual</td><td><a download href="films/the_last_question_landscape_bi.mp4">MP4 ↓</a></td><td><a download href="films/the_last_question_portrait_bi.mp4">MP4 ↓</a></td><td><a download href="subtitles/bi.srt">SRT ↓</a></td></tr>
+    <tr><td>English</td><td><a download href="films/the_last_question_landscape_en.mp4">MP4 ↓</a></td><td><a download href="films/the_last_question_portrait_en.mp4">MP4 ↓</a></td><td><a download href="subtitles/en.srt">SRT ↓</a></td></tr>
+    <tr><td>中文</td><td><a download href="films/the_last_question_landscape_zh.mp4">MP4 ↓</a></td><td><a download href="films/the_last_question_portrait_zh.mp4">MP4 ↓</a></td><td><a download href="subtitles/zh.srt">SRT ↓</a></td></tr>
+    <tr><td>Score 配乐</td><td colspan="2"><a download href="audio/original_score.m4a">Original score · AAC ↓</a></td><td><a href="stills/contact_sheet.jpg">Contact sheet 联系表</a></td></tr>
+  </table>
+</section>
+
+<section class="credits reveal">
+  <div class="big">最后一个问题</div>
+  <div class="en" style="margin:.4em 0 2em">THE LAST QUESTION</div>
+  <p class="mono">Visuals · JavaScript Canvas &nbsp;/&nbsp; Score · Additive synthesis &nbsp;/&nbsp; Words · Original verse</p>
+  <p class="mono"><a href="https://github.com/bennix/Preview">Source on GitHub ↗</a></p>
+</section>
+
+<footer>
+  <span class="zh-only">数学视觉诗，非科学模拟；制作过程使用 AI 辅助。片名与 Isaac Asimov 同名小说相同，但本片不使用其人物、对白或情节，与原作及其权利人无关联、未获授权。系统字体仅用于渲染，未随项目分发。</span><br>
+  <span class="en-only">A mathematical visual poem, not a scientific simulation; made with AI assistance. The title is shared with Isaac Asimov's short story, but the film uses none of its characters, dialogue or plot and is not affiliated with or endorsed by its rights holders. System fonts were used for rendering only and are not distributed.</span>
+</footer>
+
+<script src="src/scene.js"></script>
+<script>
+const body=document.body;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Site language
+$$('.lang-toggle button').forEach(b=>b.onclick=()=>{body.dataset.l=b.dataset.set;$$('.lang-toggle button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.lang=b.dataset.set==='en'?'en':'zh-Hans';setFilm({lang:b.dataset.set})});
+
+// Hero: the film's own scene.js, drawn live and looped
+const sky=$('#sky'),ctx=sky.getContext('2d'),cueEl=$('#cue');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let start=performance.now()-14000,visible=true,lastCue=null;
+function size(){const dpr=Math.min(devicePixelRatio||1,1.5);sky.width=innerWidth*dpr;sky.height=innerHeight*dpr}
+size();addEventListener('resize',size);
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe($('#hero'));
+function tick(now){
+  if(visible){
+    const t=reduce?30:((now-start)/1000)%60;
+    LastQuestion.draw(ctx,t,sky.width,sky.height);
+    const q=LastQuestion.cues.find(q=>!q.title&&t>=q.start&&t<q.end);
+    if(q!==lastCue){lastCue=q;cueEl.style.opacity=0;setTimeout(()=>{const l=body.dataset.l;cueEl.innerHTML=q?(l!=='en'?q.zh:'')+(l==='bi'?'<br>':'')+(l!=='zh'?'<span class="en">'+q.en+'</span>':''):'&nbsp;';cueEl.style.opacity=1},500)}
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// Film player
+const video=$('#video'),film={lang:'bi',ratio:'landscape'};let resume=null;
+video.addEventListener('loadedmetadata',()=>{if(!resume)return;video.currentTime=resume.t;if(resume.playing)video.play().catch(()=>{});resume=null});
+function setFilm(p){
+  Object.assign(film,p);const t=video.currentTime,playing=!video.paused;
+  const src=`films/the_last_question_${film.ratio}_${film.lang}.mp4`;
+  if(!video.src.endsWith(src)){
+    video.src=src;
+    video.poster=`stills/poster_${film.ratio}_${film.lang}.jpg`;
+    resume={t,playing};
+  }
+  video.classList.toggle('portrait',film.ratio==='portrait');
+  $$('#v-lang button').forEach(b=>b.classList.toggle('on',b.dataset.v===film.lang));
+  $$('#v-ratio button').forEach(b=>b.classList.toggle('on',b.dataset.v===film.ratio));
+  $('#v-meta').textContent=film.ratio==='landscape'?'1920 × 1080 · H.264 · AAC':'1080 × 1920 · H.264 · AAC';
+}
+$$('#v-lang button').forEach(b=>b.onclick=()=>setFilm({lang:b.dataset.v}));
+$$('#v-ratio button').forEach(b=>b.onclick=()=>setFilm({ratio:b.dataset.v}));
+setFilm({});
+function jump(t){
+  $('#film').scrollIntoView({behavior:'smooth'});
+  if(video.readyState>=1){video.currentTime=t;video.play().catch(()=>{})}
+  else{resume={t,playing:true};video.load()}
+}
+
+// Chapters
+const chapters=[[0,'奇点','Singularity'],[8,'光','First Light'],[17,'尘埃','Dust Remembers'],[26,'心智','A Mind Asks'],[36,'熄灭','Last Star'],[48,'问题','The Question']];
+$('#chapter-grid').innerHTML=chapters.map(([t,zh,en],i)=>`<div class="chapter" data-t="${t}"><span class="mono">${String(i+1).padStart(2,'0')} · 0:${String(t).padStart(2,'0')}</span><b class="zh-only">${zh}</b><i class="en">${en}</i></div>`).join('');
+$$('.chapter').forEach(c=>c.onclick=()=>jump(+c.dataset.t));
+
+// Stills
+$('#stills').innerHTML=[5,11,20,30,40,45,52,57].map(t=>`<figure data-t="${t}"><img loading="lazy" src="stills/l_${t}.jpg" alt="Still at 0:${String(t).padStart(2,'0')}"><figcaption class="mono">0:${String(t).padStart(2,'0')}</figcaption></figure>`).join('');
+$$('.stills figure').forEach(f=>f.onclick=()=>jump(+f.dataset.t));
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
