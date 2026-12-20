@@ -30,3 +30,5 @@ Original score: [audio/original_score.m4a](audio/original_score.m4a) · Contact 
 A mathematical visual poem, not a scientific simulation; made with AI assistance. The title is shared with Isaac Asimov's short story, but the film uses none of its characters, dialogue or plot and is not affiliated with or endorsed by its rights holders. System fonts (Songti SC, Didot) were used for rendering only and are not distributed. No guarantee is made regarding platform acceptance, distribution reach or awards.
 
 数学视觉诗，非科学模拟；制作使用 AI 辅助。片名与阿西莫夫小说相同，但未使用其人物、对白或情节，与原作权利人无关联。
+
+[MITNC-1.0](LICENSE) · [Independent work by bennix only / 仅限 bennix 可独立授权的原创内容](LICENSING.md)
